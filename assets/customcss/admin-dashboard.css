@@ -1,0 +1,120 @@
+/* =========================
+   Date Container
+========================= */
+.date-container {
+    background: #f9f9f9;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* =========================
+   Left Side
+========================= */
+.date-left h2 {
+    font-weight: 600;
+    color: #333;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.25rem;
+}
+
+.date-left h2 i {
+    font-size: 1.2rem;
+    margin-right: 0.5rem;
+}
+
+#todayDate {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 0.5rem;
+}
+
+/* =========================
+   Buttons
+========================= */
+.active-day-btn,
+.not-active-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+    font-size: 0.875rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.active-day-btn {
+    background-color: #d4f4dd;
+    color: #0c6220;
+}
+
+.active-day-btn .dot {
+    height: 8px;
+    width: 8px;
+    background: #0c6220;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.not-active-btn {
+    background-color: #e0e0e0;
+    color: #555;
+}
+
+.not-active-btn .dot {
+    height: 8px;
+    width: 8px;
+    background: #999;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.active-day-btn:hover {
+    background-color: #c1e8cc;
+}
+
+.not-active-btn:hover {
+    background-color: #d6d6d6;
+}
+
+/* =========================
+   Right Side
+========================= */
+.date-right .current-time {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* =========================
+   Responsive for Mobile
+========================= */
+@media (max-width: 767.98px) {
+    .date-left h2 {
+        font-size: 0.85rem;
+    }
+
+    .date-left h2 i {
+        font-size: 1rem;
+    }
+
+    #todayDate {
+        font-size: 0.75rem;
+    }
+
+    .active-day-btn,
+    .not-active-btn {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+    }
+
+    .date-right .current-time {
+        font-size: 0.8rem;
+    }
+}
