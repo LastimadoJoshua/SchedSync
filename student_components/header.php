@@ -9,6 +9,7 @@
     <!-- Right side: realtime clock -->
     <div id="headerClock" class="header-clock"></div>
 </div>
+
 <style>
     body {
         margin: 0;
@@ -97,7 +98,7 @@
 </style>
 
 <script>
-// Function to update the realtime clock
+// Function to update the clock
 function updateClock() {
     const now = new Date();
 
@@ -122,18 +123,18 @@ function updateClock() {
     // Format time
     let hours = now.getHours();
     const minutes = now.getMinutes().toString().padStart(2, '0');
+    const seconds = now.getSeconds().toString().padStart(2, '0');
     const ampm = hours >= 12 ? 'PM' : 'AM';
-    hours = hours % 12 || 12;
+    hours = hours % 12 || 12; // convert 0 to 12
 
-    const timeStr = `${hours}:${minutes} ${ampm}`;
+    const timeStr = `${hours}:${minutes}:${seconds} ${ampm}`;
 
-    // Update header clock
     document.getElementById('headerClock').textContent = `${dateStr} | ${timeStr}`;
 }
 
-// Run immediately, then every second
+// Update every second
 setInterval(updateClock, 1000);
-updateClock();
+updateClock(); // initial call
 
 // Recheck when window resizes (to switch between full and short date)
 window.addEventListener('resize', updateClock);

@@ -355,7 +355,7 @@ $user_role = $_SESSION['role'];
             <?php elseif($user_role == 'student'): ?>
                 <!-- STUDENT ONLY MENU ITEMS -->
                 <li>
-                    <a href="../pages/change-password.php" class="<?php if($current_page=='change-password.php') echo 'active'; ?>">
+                    <a href="../changepassword/change_password.php" class="<?php if($current_page=='change_password.php') echo 'active'; ?>">
                         <i class="bi bi-key"></i>
                         <span>Change Password</span>
                     </a>

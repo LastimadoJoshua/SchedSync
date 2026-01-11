@@ -1,0 +1,166 @@
+/* styles.css */
+body, html {
+    height: 100%;
+    overflow: hidden; /* Prevent page scroll */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.container-fluid {
+    height: 100vh;
+}
+.row.flex-grow-1 {
+    /* Required to make the inner column content fill remaining height */
+    max-height: calc(100vh - 150px); 
+}
+
+/* UI/UX Requirement: Compact grid */
+.table-fixed {
+    table-layout: fixed;
+    width: 100%;
+}
+#schedule-grid th, #schedule-grid td {
+    padding: 0;
+    line-height: 1; /* Compact line spacing */
+    height: 20px; /* UI/UX Requirement: small cells (20px height) */
+    font-size: 0.7em; /* UI/UX Requirement: font-size 0.7em */
+    text-align: center;
+    vertical-align: middle;
+}
+
+#schedule-grid thead th {
+    height: 30px;
+    background-color: #f8f9fa;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+#schedule-grid .time-header {
+    width: 40px; /* Fixed width for time column */
+    position: sticky;
+    left: 0;
+    background-color: #f8f9fa;
+    z-index: 20;
+    font-weight: bold;
+}
+#schedule-grid tbody .time-slot {
+    position: sticky;
+    left: 0;
+    background-color: #f8f9fa;
+    z-index: 15;
+}
+
+.grid-cell {
+    cursor: pointer;
+    background-color: #fff;
+    transition: background-color 0.1s;
+    border-color: #eee;
+    position: relative; /* For positioning schedule blocks */
+}
+.grid-cell:hover {
+    background-color: #f1f1f1;
+}
+
+/* Visual Highlighting */
+.grid-cell.highlight-day, .day-header.highlight-day {
+    background-color: #e6f7ff !important;
+}
+.grid-cell.highlight-time {
+    background-color: #d9edf7 !important;
+}
+
+/* Selection and Dragging styles */
+.grid-cell.selected {
+    background-color: #b3e0ff !important; /* Lighter blue for selection */
+    border: 1px solid #007bff;
+}
+.grid-cell.start-cell {
+    border-top: 2px solid #007bff;
+}
+.grid-cell.end-cell {
+    border-bottom: 2px solid #007bff;
+}
+
+/* Schedule Block Styling */
+.schedule-block {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: 0;
+    background: #007bff; /* Default color */
+    color: white;
+    font-size: 0.7em;
+    padding: 2px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    border-radius: 3px;
+    z-index: 30;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    /* Transition for subtle movement on edit/drag */
+    transition: box-shadow 0.1s; 
+}
+.schedule-block:hover {
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+}
+
+/* List Item Styling */
+.schedule-list-item {
+    padding: 8px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    color: #333;
+    font-size: 0.8em;
+    border-left: 5px solid;
+}
+.schedule-list-item-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.schedule-list-item .details {
+    flex-grow: 1;
+    overflow: hidden;
+}
+.schedule-list-item .actions {
+    min-width: 60px;
+    text-align: right;
+}
+.schedule-list-item p {
+    margin-bottom: 2px;
+}
+.schedule-list-item small {
+    display: block;
+    color: #6c757d;
+}
+
+/* Conflict Styling */
+.form-select:disabled.is-occupied, 
+.form-select.is-occupied {
+    background-color: #f8d7da !important; /* Light red */
+    color: #721c24 !important;
+}
+.form-select option:disabled, 
+.form-select option[disabled] {
+    color: #999;
+}
+.form-select option.conflict-room,
+.form-select option.conflict-instructor {
+    color: #dc3545;
+    font-style: italic;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) { /* xl breakpoint */
+    .schedule-grid-container {
+        overflow-x: scroll;
+    }
+    #schedule-grid th, #schedule-grid td {
+        min-width: 60px; /* Ensure columns don't compress too much */
+    }
+}
+@media (max-width: 768px) { /* md breakpoint */
+    .row.gx-2 > [class*="col-"] {
+        margin-bottom: 5px; /* Better spacing on mobile form */
+    }
+}

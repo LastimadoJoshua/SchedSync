@@ -1,23 +1,36 @@
 <?php
-header('Content-Type: application/json');
+session_start();
+if (!isset($_SESSION['user_id'])) {
+    http_response_code(401);
+    echo json_encode(['error' => 'Unauthorized']);
+    exit();
+}
+
 include '../db_connect.php';
+include '../auth.php';
+restrict_access(['admin','instructor']);
 
 $program_id = intval($_GET['program_id'] ?? 0);
 $year_level = trim($_GET['year_level'] ?? '');
 
 if ($program_id === 0 || empty($year_level)) {
     echo json_encode([]);
-    exit;
+    exit();
 }
 
 // Get sections for the selected program and year level
-$stmt = $conn->prepare("SELECT section_id, section_name, section_code FROM section WHERE program_id = ? AND year_level = ? ORDER BY section_name ASC");
-$stmt->bind_param("is", $program_id, $year_level);
-$stmt->execute();
-$result = $stmt->get_result();
+$query = "SELECT section_id, section_name, section_code 
+          FROM section 
+          WHERE program_id = ? AND year_level = ? 
+          ORDER BY section_code ASC";
+
+$stmt = mysqli_prepare($conn, $query);
+mysqli_stmt_bind_param($stmt, "is", $program_id, $year_level);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
 
 $sections = [];
-while ($row = $result->fetch_assoc()) {
+while ($row = mysqli_fetch_assoc($result)) {
     $sections[] = [
         'section_id' => $row['section_id'],
         'section_name' => $row['section_name'],
@@ -25,7 +38,9 @@ while ($row = $result->fetch_assoc()) {
     ];
 }
 
+header('Content-Type: application/json');
 echo json_encode($sections);
-$stmt->close();
-$conn->close();
+
+mysqli_stmt_close($stmt);
+mysqli_close($conn);
 ?>

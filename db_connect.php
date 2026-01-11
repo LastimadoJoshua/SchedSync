@@ -3,7 +3,7 @@
 $servername = "localhost";     
 $username   = "root";          
 $password   = "";              
-$dbname     = "dbs14854877";  
+$dbname     = "Schedsync_db1";  
 
 $conn = new mysqli($servername, $username, $password, $dbname);
 

@@ -1,6 +1,6 @@
 <?php
 session_start();
-include 'db_connect.php'; // connection file
+include 'db_connect.php';
 
 $message = "";
 
@@ -8,7 +8,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = trim($_POST['email']);
     $password = $_POST['password'];
 
-    // Updated query to get first_name and last_name
     $stmt = $conn->prepare("SELECT u.user_id, u.first_name, u.last_name, u.email, u.password, r.role_name 
                             FROM users u 
                             JOIN roles r ON u.role_id = r.role_id 
@@ -21,21 +20,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $user = $result->fetch_assoc();
 
         if (password_verify($password, $user['password'])) {
-            // Store session with first_name and last_name
             $_SESSION['user_id'] = $user['user_id'];
             $_SESSION['first_name'] = $user['first_name'];
             $_SESSION['last_name'] = $user['last_name'];
-            $_SESSION['role'] = strtolower($user['role_name']); // Store as lowercase for sidebar compatibility
+            $_SESSION['role'] = strtolower($user['role_name']);
 
-            // Redirect by role
             if ($user['role_name'] === "Admin") {
                 header("Location: dashboards/admindashboard.php");
                 exit;
             } elseif ($user['role_name'] === "Student") {
-                header("Location: students/index.php");
+                header("Location: students/dashboard.php");
                 exit;
             } elseif ($user['role_name'] === "Instructor") {
-                header("Location: teachers/index.php");
+                header("Location: teachers/dashboard.php");
                 exit;
             } else {
                 $message = "Role not recognized.";
@@ -53,30 +50,97 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BPC:SchedSync</title>
+    <title>BPC:SchedSync - Login</title>
     <link href="assets/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link href="assets/customcss/landing-page.css" rel="stylesheet">
 
     <style>
-        body {
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
             overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
-        /* Enhanced login form design */
+        .split-container {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+        }
+        
+        .left-side {
+            flex: 1;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/BPC_campus.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            color: white;
+            text-align: center;
+        }
+        
+        .left-side .logo-section {
+            margin-bottom: 30px;
+        }
+        
+        .left-side .logo-section img {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+        }
+        
+        .left-side h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .left-side h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .left-side p {
+            font-size: 1.1rem;
+            margin-top: 15px;
+        }
+        
+        .left-side .text-warning {
+            color: #ffc107 !important;
+            font-weight: 700;
+        }
+        
+        .right-side {
+            flex: 0 0 500px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 50px;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        }
+        
         .login-container {
-            max-width: 450px;
-            margin: 0 auto;
-            padding: 40px 35px;
-            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
-            border: 1px solid rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 400px;
         }
         
         .login-header {
             text-align: center;
-            margin-bottom: 35px;
+            margin-bottom: 40px;
         }
         
         .login-header .logo-circle {
@@ -87,7 +151,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 20px;
+            margin: 0 auto 25px;
             box-shadow: 0 5px 15px rgba(81, 123, 61, 0.3);
         }
         
@@ -127,6 +191,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         .form-control:focus {
             border-color: #517b3d;
             box-shadow: 0 0 0 0.2rem rgba(81, 123, 61, 0.15);
+            outline: none;
         }
         
         .input-group .form-control {
@@ -185,6 +250,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             animation: shake 0.5s;
         }
         
+        .forgot-password-link {
+            text-align: right;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .forgot-password-link a {
+            color: #517b3d;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .forgot-password-link a:hover {
+            color: #6a9b50;
+            text-decoration: underline;
+        }
+        
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
             25% { transform: translateX(-10px); }
@@ -194,54 +278,69 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         #togglePassword {
             display: none;
         }
+
+        @media (max-width: 992px) {
+            .split-container {
+                flex-direction: column;
+            }
+            
+            .left-side {
+                flex: 0 0 40%;
+                min-height: 40vh;
+            }
+            
+            .left-side h1 {
+                font-size: 1.8rem;
+            }
+            
+            .left-side h2 {
+                font-size: 1.2rem;
+            }
+            
+            .right-side {
+                flex: 1;
+                padding: 40px 30px;
+            }
+        }
         
-        .password-hint {
-            font-size: 12px;
-            color: #95a5a6;
-            margin-top: 5px;
+        @media (max-width: 576px) {
+            .left-side {
+                padding: 30px 20px;
+            }
+            
+            .left-side .logo-section img {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .left-side h1 {
+                font-size: 1.5rem;
+            }
+            
+            .left-side h2 {
+                font-size: 1rem;
+            }
+            
+            .right-side {
+                padding: 30px 20px;
+            }
         }
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-light shadow-sm fixed-top">
-        <div class="container-fluid d-flex">
-            <a class="navbar-brand d-flex ms-lg-5 align-items-center flex-grow-1 pe-2 mb-0" href="https://bpc.edu.ph/" target="_blank" rel="noopener">
-                <img src="images/BPC_logo.png" alt="BPC Logo" width="32" height="32" class="me-2">
-                <span class="brand-text fw-bold text-yellow">BULACAN POLYTECHNIC COLLEGE</span>
-            </a>
-
-            <button class="navbar-toggler navbar-dark ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
-                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="mainNavbar">
-                <ul class="navbar-nav align-items-lg-center me-lg-auto">
-                    <li class="nav-item">
-                        <a class="nav-link text-light" href="index.php">Home</a>
-                    </li>
-                    <li class="nav-item ms-lg-3">
-                        <a class="nav-link text-light" href="#signin-wrapper">Login</a>
-                    </li>
-                </ul>
+    <div class="split-container">
+        <div class="left-side">
+            <div class="logo-section">
+                <img src="images/BPC_logo.png" alt="BPC Logo">
+            </div>
+            <div>
+                <h1>Bulacan Polytechnic College</h1>
+                <h2>Class Scheduling and Room Management System</h2>
+                <p>Powered by <span class="text-warning">SchedSync</span></p>
             </div>
         </div>
-    </nav>
 
-    <!-- Hero -->
-    <div id="hero" class="hero text-light">
-        <div>
-            <h1 class="fw-bold display-4">Bulacan Polytechnic College</h1>
-            <h2 class="fw-semibold">Class Scheduling and Room Management System</h2>
-            <p class="lead mt-3">Powered by <span class="fw-bold text-warning">SchedSync</span></p>
-        </div>
-    </div>
-
-    <!-- Signin wrapper -->
-    <div id="signin-wrapper" style="display:none;" class="container">
-        <div id="signin-container" class="d-flex justify-content-center align-items-center vh-100">
-            
-            <!-- Enhanced Login Card -->
+        <div class="right-side">
             <div class="login-container">
                 <div class="login-header">
                     <div class="logo-circle">
@@ -265,7 +364,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <input type="email" class="form-control" id="signinInput" name="email" placeholder="Enter your email" required>
                     </div>
                     
-                    <div class="mb-4 position-relative">
+                    <div class="mb-2 position-relative">
                         <label for="signinPassword" class="form-label">
                             <i class="bi bi-shield-lock me-2"></i>Password
                         </label>
@@ -277,13 +376,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         </div>
                     </div>
 
+                    <div class="forgot-password-link">
+                        <a href="forgot_password.php">
+                            <i class="bi bi-question-circle me-1"></i>Forgot Password?
+                        </a>
+                    </div>
+
                     <button type="submit" class="btn btn-login w-100">
                         <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
                     </button>
                 </form>
             </div>
-            <!-- End enhanced login block -->
-
         </div>
     </div>
 
@@ -293,7 +396,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         const passwordInput = document.querySelector('#signinPassword');
         const toggleIcon = document.querySelector('#toggleIcon');
 
-        // Toggle visibility of password
         togglePassword.addEventListener('click', function () {
             const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
             passwordInput.setAttribute('type', type);
@@ -301,41 +403,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             toggleIcon.classList.toggle('bi-eye-slash');
         });
 
-        // Hide/show eye icon depending on input content
         passwordInput.addEventListener('input', function () {
             if (passwordInput.value.trim() === '') {
                 togglePassword.style.display = 'none';
             } else {
                 togglePassword.style.display = 'inline-block';
             }
-        });
-
-        // Show/hide sections logic
-        const heroSection = document.querySelector('#hero');
-        const signinWrapper = document.querySelector('#signin-wrapper');
-        const loginLink = document.querySelector('a[href="#signin-wrapper"]');
-        const homeLink = document.querySelector('a[href="index.php"]');
-        const navbarCollapse = document.querySelector('#mainNavbar');
-        const bsCollapse = new bootstrap.Collapse(navbarCollapse, { toggle: false });
-
-        function closeNavbar() {
-            if (navbarCollapse.classList.contains('show')) bsCollapse.hide();
-        }
-
-        loginLink.addEventListener('click', function (e) {
-            e.preventDefault();
-            heroSection.style.display = 'none';
-            signinWrapper.style.display = 'block';
-            signinWrapper.scrollIntoView({ behavior: 'smooth' });
-            closeNavbar();
-        });
-
-        homeLink.addEventListener('click', function (e) {
-            e.preventDefault();
-            signinWrapper.style.display = 'none';
-            heroSection.style.display = 'flex';
-            heroSection.scrollIntoView({ behavior: 'smooth' });
-            closeNavbar();
         });
     </script>
 </body>

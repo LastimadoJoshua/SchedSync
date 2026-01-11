@@ -1,0 +1,188 @@
+body {
+    font-size: 14px;
+}
+
+#scheduleGrid {
+    overflow-x: auto;
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.7em;
+    table-layout: fixed;
+}
+
+.schedule-table th,
+.schedule-table td {
+    border: 1px solid #dee2e6;
+    padding: 2px;
+    text-align: center;
+    height: 20px;
+    position: relative;
+}
+
+.schedule-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.schedule-table td.time-cell {
+    width: 60px;
+    font-size: 0.65em;
+    background-color: #f8f9fa;
+    font-weight: 500;
+}
+
+.schedule-table td.schedule-cell {
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.1s;
+}
+
+.schedule-table td.schedule-cell:hover {
+    background-color: #e9ecef;
+}
+
+.schedule-table td.schedule-cell.selected {
+    background-color: #cfe2ff;
+    border: 2px solid #0d6efd;
+}
+
+.schedule-table td.schedule-cell.highlight-day {
+    background-color: #fff3cd;
+}
+
+.schedule-table td.schedule-cell.highlight-time {
+    background-color: #d1e7dd;
+}
+
+.schedule-block {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: 0.85em;
+    font-weight: 500;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 2px solid rgba(0,0,0,0.1);
+    overflow: hidden;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    z-index: 5;
+}
+
+.schedule-block:hover {
+    filter: brightness(0.9);
+    transform: scale(0.98);
+}
+
+.schedule-block-content {
+    text-align: center;
+    line-height: 1.2;
+}
+
+.schedule-block small {
+    font-size: 0.75em;
+    opacity: 0.95;
+}
+
+#scheduleList {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.schedule-item {
+    padding: 8px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    font-size: 0.85em;
+}
+
+.schedule-item-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.schedule-item-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    margin-right: 8px;
+    border: 1px solid rgba(0,0,0,0.2);
+}
+
+.schedule-item-info {
+    font-size: 0.9em;
+    color: #6c757d;
+}
+
+.schedule-item-actions {
+    margin-top: 6px;
+}
+
+#colorLegend {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    font-size: 0.85em;
+    margin-bottom: 4px;
+}
+
+.legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    margin-right: 8px;
+    border: 1px solid rgba(0,0,0,0.2);
+}
+
+.form-label {
+    margin-bottom: 2px;
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+.form-select-sm {
+    font-size: 0.875rem;
+}
+
+option.occupied {
+    color: #dc3545;
+    font-style: italic;
+}
+
+option.occupied::after {
+    content: " (Already scheduled)";
+}
+
+.alert {
+    font-size: 0.9em;
+}
+
+@media (max-width: 991px) {
+    .schedule-table {
+        font-size: 0.6em;
+    }
+    
+    .schedule-table td.time-cell {
+        width: 50px;
+    }
+}
